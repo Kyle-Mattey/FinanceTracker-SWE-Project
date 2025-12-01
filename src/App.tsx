@@ -1,12 +1,15 @@
-import { useState } from 'react';
-import { useAuth } from './contexts/AuthContext';
-import { AuthPage } from './pages/AuthPage';
-import { DashboardPage } from './pages/DashboardPage';
-import { AnalysisPage } from './pages/AnalysisPage';
+import { useState } from "react";
+import { useAuth } from "./contexts/AuthContext";
+import { AuthPage } from "./pages/AuthPage";
+import { DashboardPage } from "./pages/DashboardPage";
+import { AnalysisPage } from "./pages/AnalysisPage";
+import DiscountsTest from "./pages/DiscountsTest";
 
 function App() {
   const { user, loading } = useAuth();
-  const [currentPage, setCurrentPage] = useState<'dashboard' | 'analysis'>('dashboard');
+  const [currentPage, setCurrentPage] = useState<"dashboard" | "analysis" | "discounts">(
+    "dashboard"
+  );
 
   if (loading) {
     return (
@@ -20,11 +23,20 @@ function App() {
     return <AuthPage />;
   }
 
-  if (currentPage === 'analysis') {
-    return <AnalysisPage onNavigateBack={() => setCurrentPage('dashboard')} />;
+  if (currentPage === "analysis") {
+    return <AnalysisPage onNavigateBack={() => setCurrentPage("dashboard")} />;
   }
 
-  return <DashboardPage onNavigateToAnalysis={() => setCurrentPage('analysis')} />;
+  if (currentPage === "discounts") {
+    return <DiscountsTest />;
+  }
+
+  return (
+    <DashboardPage
+      onNavigateToAnalysis={() => setCurrentPage("analysis")}
+      onNavigateToDiscounts={() => setCurrentPage("discounts")}
+    />
+  );
 }
 
 export default App;

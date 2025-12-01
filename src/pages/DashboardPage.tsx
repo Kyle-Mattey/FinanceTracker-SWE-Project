@@ -11,9 +11,10 @@ import { useAuth } from '../contexts/AuthContext';
 
 interface DashboardPageProps {
   onNavigateToAnalysis: () => void;
+  onNavigateToDiscounts: () => void;
 }
 
-export function DashboardPage({ onNavigateToAnalysis }: DashboardPageProps) {
+export function DashboardPage({ onNavigateToAnalysis, onNavigateToDiscounts }: DashboardPageProps) {
   const { user, signOut } = useAuth();
   const [categories, setCategories] = useState<BudgetCategory[]>([]);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
@@ -73,7 +74,7 @@ export function DashboardPage({ onNavigateToAnalysis }: DashboardPageProps) {
       return;
     }
 
-    setCategories(categories.map(c => c.id === id ? { ...c, budget_amount: amount } : c));
+    setCategories(categories.map(c => (c.id === id ? { ...c, budget_amount: amount } : c)));
   }
 
   async function deleteCategory(id: string) {
@@ -129,8 +130,14 @@ export function DashboardPage({ onNavigateToAnalysis }: DashboardPageProps) {
       .reduce((sum, t) => sum + parseFloat(t.amount.toString()), 0);
   };
 
-  const totalBudget = categories.reduce((sum, c) => sum + parseFloat(c.budget_amount.toString()), 0);
-  const totalSpent = transactions.reduce((sum, t) => sum + parseFloat(t.amount.toString()), 0);
+  const totalBudget = categories.reduce(
+    (sum, c) => sum + parseFloat(c.budget_amount.toString()),
+    0
+  );
+  const totalSpent = transactions.reduce(
+    (sum, t) => sum + parseFloat(t.amount.toString()),
+    0
+  );
 
   if (loading) {
     return (
@@ -153,6 +160,7 @@ export function DashboardPage({ onNavigateToAnalysis }: DashboardPageProps) {
               <p className="text-gray-600">{user?.email}</p>
             </div>
           </div>
+
           <div className="flex gap-3">
             <button
               onClick={onNavigateToAnalysis}
@@ -161,11 +169,20 @@ export function DashboardPage({ onNavigateToAnalysis }: DashboardPageProps) {
               <BarChart3 size={20} />
               Analysis
             </button>
+
+            <button
+              onClick={onNavigateToDiscounts}
+              className="flex items-center gap-2 px-4 py-2 bg-green-500 text-white rounded-lg font-medium hover:bg-green-600 transition-colors shadow-sm"
+            >
+              Student Discounts
+            </button>
+
             <ExportPDF
               categories={categories}
               transactions={transactions}
               userEmail={user?.email || ''}
             />
+
             <button
               onClick={() => setShowTransactionModal(true)}
               disabled={categories.length === 0}
@@ -174,6 +191,7 @@ export function DashboardPage({ onNavigateToAnalysis }: DashboardPageProps) {
               <Plus size={20} />
               Add Transaction
             </button>
+
             <button
               onClick={() => setShowCategoryModal(true)}
               className="flex items-center gap-2 px-4 py-2 bg-orange-500 text-white rounded-lg font-medium hover:bg-orange-600 transition-colors shadow-sm"
@@ -181,6 +199,7 @@ export function DashboardPage({ onNavigateToAnalysis }: DashboardPageProps) {
               <Plus size={20} />
               Add Category
             </button>
+
             <button
               onClick={signOut}
               className="flex items-center gap-2 px-4 py-2 bg-gray-600 text-white rounded-lg font-medium hover:bg-gray-700 transition-colors shadow-sm"
