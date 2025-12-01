@@ -28,8 +28,10 @@ function App() {
   }
 
   if (currentPage === "discounts") {
-    return <DiscountsTest />;
-  }
+  return (
+    <DiscountsTest onNavigateBack={() => setCurrentPage("dashboard")} />
+  );
+  } 
 
   return (
     <DashboardPage

@@ -172,7 +172,7 @@ export function DashboardPage({ onNavigateToAnalysis, onNavigateToDiscounts }: D
 
             <button
               onClick={onNavigateToDiscounts}
-              className="flex items-center gap-2 px-4 py-2 bg-green-500 text-white rounded-lg font-medium hover:bg-green-600 transition-colors shadow-sm"
+              className="flex items-center gap-2 px-4 py-2 bg-red-500 text-white rounded-lg font-medium hover:bg-red-600 transition-colors shadow-sm"
             >
               Student Discounts
             </button>
